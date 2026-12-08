@@ -1,9 +1,9 @@
 {
-  "name": "evo-titan",
+  "name": "masternode-garden",
   "private": true,
   "version": "0.1.0",
-  "description": "Evo Titan \u2014 monorepo for web, docs, desktop and mobile.",
-  "homepage": "https://evotitan.app",
+  "description": "Masternode Garden \u2014 monorepo for web, docs, desktop and mobile.",
+  "homepage": "https://masternodegarden.com",
   "license": "UNLICENSED",
   "packageManager": "pnpm@11.21.0",
   "engines": {
@@ -20,7 +20,7 @@
     "clean": "turbo run clean"
   },
   "devDependencies": {
-    "@evotitan/config": "workspace:*",
+    "@masternodegarden/config": "workspace:*",
     "@types/node": "26.6.2",
     "prettier": "3.9.8",
     "prettier-plugin-astro": "1.0.1",

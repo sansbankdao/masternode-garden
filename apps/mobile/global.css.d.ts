@@ -1,4 +1,4 @@
-// apps/mobile/global.css.d.ts — Evo Titan
+// apps/mobile/global.css.d.ts — Masternode Garden
 // NativeWind imports `global.css` for its Metro transformer side effect only.
 // TypeScript 6 rejects side-effect imports without a declaration, so declare it.
 declare module '*.css' {}

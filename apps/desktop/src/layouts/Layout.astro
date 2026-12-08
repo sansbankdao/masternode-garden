@@ -1,5 +1,5 @@
 ---
-// apps/desktop/src/layouts/Layout.astro — Evo Titan
+// apps/desktop/src/layouts/Layout.astro — Masternode Garden
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import StatusBar from '../components/StatusBar.astro';
@@ -67,7 +67,7 @@ const { title, active, live = false, nodeLive = false, hideEmptyState = false } 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title} — Evo Titan</title>
+    <title>{title} — Masternode Garden</title>
     <!--
       DEMO MODE, set before first paint.
 
@@ -84,7 +84,7 @@ const { title, active, live = false, nodeLive = false, hideEmptyState = false } 
     -->
     <script is:inline>
       (() => {
-        const KEY = 'evotitan.demoMode';
+        const KEY = 'masternodegarden.demoMode';
         let value = 'on';
         try {
           if (localStorage.getItem(KEY) === 'off') value = 'off';
@@ -94,14 +94,14 @@ const { title, active, live = false, nodeLive = false, hideEmptyState = false } 
         document.documentElement.dataset.demoMode = value;
 
         /* NODE MODE, set the same way. 'configured' means a persisted
-           endpoint (evotitan.nodeConfig) has a host, user and port — NOT a
+           endpoint (masternodegarden.nodeConfig) has a host, user and port — NOT a
            verified connection; the pages' live sections carry their own
            per-fetch status. This is a deliberately inline copy of
            node-config.ts's isConfigured shape: it must run before first paint
            and cannot import modules. Keep the two in step. */
         let node = 'none';
         try {
-          const raw = localStorage.getItem('evotitan.nodeConfig');
+          const raw = localStorage.getItem('masternodegarden.nodeConfig');
           if (raw) {
             const c = JSON.parse(raw);
             if (

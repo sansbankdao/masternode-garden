@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Evo Titan Cloudflare Worker",
+  "display": "Masternode Garden Cloudflare Worker",
   "extends": "./base.json",
   "compilerOptions": {
     "lib": ["ES2022"],

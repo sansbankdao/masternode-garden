@@ -1,4 +1,4 @@
-// apps/mobile/metro.config.js — Evo Titan
+// apps/mobile/metro.config.js — Masternode Garden
 const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
 const { withNativeWind } = require('nativewind/metro');
 

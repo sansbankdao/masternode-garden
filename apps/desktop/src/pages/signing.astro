@@ -1,5 +1,5 @@
 ---
-// apps/desktop/src/pages/signing.astro — Evo Titan
+// apps/desktop/src/pages/signing.astro — Masternode Garden
 //
 // THE PHASE 2 OWNER SIDE. In live mode this screen imports a coordinator's
 // session envelope, shows the node's decoded terms for the owner to verify
@@ -42,7 +42,7 @@ const humanise = (kind: string): string =>
         <textarea
           rows="4"
           spellcheck="false"
-          placeholder='{"kind": "evo-titan.shared-registration-session", …}'
+          placeholder='{"kind": "masternode-garden.shared-registration-session", …}'
           data-sign-envelope
           class="mt-2 w-full rounded-md border border-titan-800 bg-titan-950/60 px-2.5 py-1.5 font-mono text-xs text-slate-200 outline-none focus:border-titan-500"
         ></textarea>
@@ -403,7 +403,7 @@ const humanise = (kind: string): string =>
     const blob = new Blob([encodeSignatureArtifact(artifact)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `evo-titan-signature-${artifact.consentHash.slice(0, 8)}.json`;
+    a.download = `masternode-garden-signature-${artifact.consentHash.slice(0, 8)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   });

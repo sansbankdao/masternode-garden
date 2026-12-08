@@ -1,5 +1,5 @@
 ---
-// apps/desktop/src/components/DemoModeToggle.astro — Evo Titan
+// apps/desktop/src/components/DemoModeToggle.astro — Masternode Garden
 //
 // The ONE settings control in this build that is genuinely wired.
 //
@@ -59,7 +59,7 @@ const { id = 'demo-mode' } = Astro.props;
   // The toggle and the pre-paint flag in Layout.astro must agree, and the
   // source of truth is `localStorage` under the same key. Both read it, so a
   // reload lands on the same state the toggle was left in.
-  const KEY = 'evotitan.demoMode';
+  const KEY = 'masternodegarden.demoMode';
 
   const read = (): 'on' | 'off' => {
     try {

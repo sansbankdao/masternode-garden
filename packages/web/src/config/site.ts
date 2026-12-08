@@ -1,4 +1,4 @@
-// packages/web/src/config/site.ts — Evo Titan
+// packages/web/src/config/site.ts — Masternode Garden
 //
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  CONTENT STATUS                                                          ║
@@ -12,9 +12,9 @@
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
 export const site = {
-  name: 'Evo Titan',
+  name: 'Masternode Garden',
   tagline: 'Own a masternode together. Run a fleet alone.',
-  lede: 'Evo Titan is the desktop command centre for Dash masternode and evonode operators. Pool collateral with up to eight co-owners, coordinate every signature, and watch your whole fleet from one screen.',
+  lede: 'Masternode Garden is the desktop command centre for Dash masternode and evonode operators. Pool collateral with up to eight co-owners, coordinate every signature, and watch your whole fleet from one screen.',
   previewBadge: 'Preview — placeholder content',
 };
 
@@ -50,12 +50,12 @@ export const protocol = {
 // ---------------------------------------------------------------------------
 
 /**
- * Evo Titan's OWN rank ladder. NONE of these names are Dash protocol terms:
+ * Masternode Garden's OWN rank ladder. NONE of these names are Dash protocol terms:
  * "cluster" appears nowhere in Dash Core v24.0.0-rc.1 (a tree-wide grep returns
  * only unrelated fuzz fixtures under src/immer), and neither does any rank name
  * below. The REQUIREMENTS are consensus and sourced; the ranks are our
  * positioning language. The top rank is the product's namesake: run enough
- * evonodes and you are an Evo Titan.
+ * evonodes and you are a Master Gardener.
  */
 export const levels = [
   {
@@ -80,7 +80,7 @@ export const levels = [
   },
   {
     rank: 'V',
-    name: 'Evo Titan',
+    name: 'Master Gardener',
     requirement: 'n × 4,000 DASH',
     titan: true,
   },
@@ -218,9 +218,9 @@ export const journey = {
       id: 'titan',
       rank: 'V',
       step: '05',
-      label: 'Evo Titan',
+      label: 'Master Gardener',
       amount: 'n × 4,000 DASH',
-      body: 'This is the rank the product is named for. Run many evonodes as one enterprise setup — a fleet of high-weight nodes under a single console — and you are an Evo Titan.',
+      body: 'This is the rank the product is named for. Run many evonodes as one enterprise setup — a fleet of high-weight nodes under a single console — and you are a Master Gardener.',
     },
   ],
 };
@@ -235,7 +235,7 @@ export const pillars = [
     id: 'shared',
     label: 'Shared ownership',
     title: 'Split the collateral, not the control',
-    body: `Dash Core v24 lets ${protocol.minShares}–${protocol.maxShares} operators co-own one masternode. Evo Titan is the coordination layer: collect every co-owner signature, verify each one, and register the node without a single copy-pasted hex blob.`,
+    body: `Dash Core v24 lets ${protocol.minShares}–${protocol.maxShares} operators co-own one masternode. Masternode Garden is the coordination layer: collect every co-owner signature, verify each one, and register the node without a single copy-pasted hex blob.`,
   },
   {
     id: 'fleet',
@@ -247,13 +247,13 @@ export const pillars = [
     id: 'intents',
     label: 'Dash Intents',
     title: 'The recommended way into Dash Intents',
-    body: 'Evo Titan is built to be the recommended desktop companion for Dash Intents. Review solver offers and settle intents with the same identity you already use to run your nodes.',
+    body: 'Masternode Garden is built to be the recommended desktop companion for Dash Intents. Review solver offers and settle intents with the same identity you already use to run your nodes.',
   },
   {
     id: 'usdc',
     label: 'Dash USDC',
     title: 'Ready before it ships',
-    body: 'A USDC-backed stablecoin for Dash is announced for the coming months and is not live yet. Evo Titan is being built to support it from the day it lands, so your dollar position sits beside your node collateral in one portfolio view.',
+    body: 'A USDC-backed stablecoin for Dash is announced for the coming months and is not live yet. Masternode Garden is being built to support it from the day it lands, so your dollar position sits beside your node collateral in one portfolio view.',
   },
 ];
 
@@ -311,7 +311,7 @@ export const features = [
 
 export const steps = [
   { title: 'Connect', body: 'Add your nodes by RPC endpoint. Read-only to begin, no keys required.' },
-  { title: 'Coordinate', body: 'Invite co-owners, agree the split, and collect signatures inside Evo Titan.' },
+  { title: 'Coordinate', body: 'Invite co-owners, agree the split, and collect signatures inside Masternode Garden.' },
   { title: 'Compound', body: 'Track rewards across the fleet and plan your next node with the calculator below.' },
 ];
 

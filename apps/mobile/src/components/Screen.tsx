@@ -1,4 +1,4 @@
-// apps/mobile/src/components/Screen.tsx — Evo Titan
+// apps/mobile/src/components/Screen.tsx — Masternode Garden
 import type { PropsWithChildren } from 'react';
 import { View } from 'react-native';
 

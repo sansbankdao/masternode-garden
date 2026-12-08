@@ -1,4 +1,4 @@
-// apps/desktop/src-tauri/src/menu.rs — Evo Titan
+// apps/desktop/src-tauri/src/menu.rs — Masternode Garden
 //
 // Native OS menus.
 //
@@ -24,10 +24,10 @@ use tauri::menu::{AboutMetadata, Menu, MenuBuilder, MenuItemBuilder, SubmenuBuil
 use tauri::{AppHandle, Runtime};
 /// Stable ids for items this module wires up itself. Items using predefined
 /// constructors carry tauri's own ids and are handled by the platform.
-pub const MENU_ADD_NODE: &str = "evotitan.addNode";
-pub const MENU_REFRESH: &str = "evotitan.refresh";
-pub const MENU_DOCS: &str = "evotitan.docs";
-pub const MENU_FEATURE: &str = "evotitan.feature";
+pub const MENU_ADD_NODE: &str = "masternodegarden.addNode";
+pub const MENU_REFRESH: &str = "masternodegarden.refresh";
+pub const MENU_DOCS: &str = "masternodegarden.docs";
+pub const MENU_FEATURE: &str = "masternodegarden.feature";
 
 /// Build the application menu.
 ///
@@ -45,7 +45,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     // instead would mean hand-drawing a dialog the platform already provides.
     let docs = MenuItemBuilder::with_id(MENU_DOCS, "Documentation").build(app)?;
 
-    let app_menu = SubmenuBuilder::new(app, "Evo Titan")
+    let app_menu = SubmenuBuilder::new(app, "Masternode Garden")
         .about(Some(about_metadata()))
         .separator()
         .item(&docs)
@@ -156,7 +156,7 @@ pub fn handle<R: Runtime>(_app: &AppHandle<R>, id: &str) -> bool {
             // without giving it a real handler. Failing loudly is the point:
             // it surfaces the mistake instead of doing nothing.
             eprintln!(
-                "evo-titan: menu item '{id}' was triggered but has no handler. \
+                "masternode-garden: menu item '{id}' was triggered but has no handler. \
                  It is expected to be disabled until its feature exists."
             );
             true
@@ -165,7 +165,7 @@ pub fn handle<R: Runtime>(_app: &AppHandle<R>, id: &str) -> bool {
             // Disabled in the menu; if this ever fires, the enabled state and
             // the handler have drifted apart.
             eprintln!(
-                "evo-titan: menu item '{id}' fired while its feature is not implemented. \
+                "masternode-garden: menu item '{id}' fired while its feature is not implemented. \
                  No RPC transport exists (see src/lib/rpc.ts)."
             );
             true
@@ -199,7 +199,7 @@ fn open_external(url: &str) {
 /// time, so the menu cannot drift from `tauri.conf.json`.
 pub fn about_metadata() -> AboutMetadata<'static> {
     AboutMetadata {
-        name: Some("Evo Titan".to_owned()),
+        name: Some("Masternode Garden".to_owned()),
         version: Some(env!("CARGO_PKG_VERSION").to_owned()),
         short_version: None,
         authors: Some(vec!["Sansbank contributors".to_owned()]),

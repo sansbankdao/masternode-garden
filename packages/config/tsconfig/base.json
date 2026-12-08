@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Evo Titan Base",
+  "display": "Masternode Garden Base",
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022"],

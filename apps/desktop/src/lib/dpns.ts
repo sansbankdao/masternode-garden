@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/dpns.ts — Evo Titan
+// apps/desktop/src/lib/dpns.ts — Masternode Garden
 //
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  THIS FILE IS *NOT* MOCK DATA. It reads real state from Dash Platform.    ║

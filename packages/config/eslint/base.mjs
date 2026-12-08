@@ -1,4 +1,4 @@
-// packages/config/eslint/base.mjs — Evo Titan
+// packages/config/eslint/base.mjs — Masternode Garden
 // Shared flat ESLint config for TypeScript workspaces (web/docs/api).
 import js from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';

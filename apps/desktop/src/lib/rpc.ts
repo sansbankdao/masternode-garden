@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/rpc.ts — Evo Titan
+// apps/desktop/src/lib/rpc.ts — Masternode Garden
 //
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  THE TRANSPORT IS REAL AND THE UI CALLS IT (Phases 1-2, 2026-11-23).     ║

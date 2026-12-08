@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/mock.ts — Evo Titan
+// apps/desktop/src/lib/mock.ts — Masternode Garden
 //
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  ALL DATA IN THIS FILE IS MOCK.                                          ║
@@ -577,7 +577,7 @@ export const notificationPrefs: Preference[] = [
 
 /** MOCK. Appearance and behaviour preferences. */
 export const appPrefs: Preference[] = [
-  { id: 'ap1', label: 'Launch at login', help: 'Start Evo Titan when you sign in to this computer.', enabled: false, available: false },
+  { id: 'ap1', label: 'Launch at login', help: 'Start Masternode Garden when you sign in to this computer.', enabled: false, available: false },
   { id: 'ap2', label: 'Minimise to tray', help: 'Keep running in the background when the window is closed.', enabled: true, available: false },
   { id: 'ap3', label: 'Confirm before signing', help: 'Always show the human-checkable code before approving a signing request.', enabled: true, available: true },
   { id: 'ap4', label: 'Show testnet nodes', help: 'Include testnet nodes in the fleet list.', enabled: false, available: false },

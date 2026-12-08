@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/rpc-core.test.ts — Evo Titan
+// apps/desktop/src/lib/rpc-core.test.ts — Masternode Garden
 //
 // The local test suite for the Dash Core RPC client. Zero new dependencies:
 // it uses Node's built-in test runner and Node's native TypeScript support, so
@@ -66,13 +66,13 @@ function recording(reply: RpcHttpResponse = ok(0)): { transport: RpcTransport; c
 
 const ok = (result: unknown): RpcHttpResponse => ({
   status: 200,
-  body: JSON.stringify({ result, error: null, id: 'evo-titan' }),
+  body: JSON.stringify({ result, error: null, id: 'masternode-garden' }),
   elapsedMs: 1,
 });
 
 const errorOn = (status: number, code: number, message: string): RpcHttpResponse => ({
   status,
-  body: JSON.stringify({ result: null, error: { code, message }, id: 'evo-titan' }),
+  body: JSON.stringify({ result: null, error: { code, message }, id: 'masternode-garden' }),
   elapsedMs: 1,
 });
 
@@ -128,7 +128,7 @@ describe('envelope', () => {
   test('is JSON-RPC 1.0 with a string id and a params array', () => {
     const e = JSON.parse(buildEnvelope('getblockcount', []));
     assert.equal(e.jsonrpc, '1.0');
-    assert.equal(e.id, 'evo-titan');
+    assert.equal(e.id, 'masternode-garden');
     assert.equal(e.method, 'getblockcount');
     assert.deepEqual(e.params, []);
   });

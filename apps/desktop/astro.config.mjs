@@ -1,4 +1,4 @@
-// apps/desktop/astro.config.mjs — Evo Titan
+// apps/desktop/astro.config.mjs — Masternode Garden
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';

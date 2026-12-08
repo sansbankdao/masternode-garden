@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/deployments.ts — Evo Titan
+// apps/desktop/src/lib/deployments.ts — Masternode Garden
 //
 // Normalisation for `getdeploymentinfo` — the v24 method that reports every
 // consensus deployment's activation state. v24 dropped `deployments` (and the

@@ -1,5 +1,5 @@
 /**
- * apps/mobile/App.tsx — Evo Titan
+ * apps/mobile/App.tsx — Masternode Garden
  *
  * @format
  */

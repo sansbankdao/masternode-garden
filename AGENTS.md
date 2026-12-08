@@ -13,13 +13,13 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project overview
 
-Evo Titan is a multi-platform toolkit for Dash Masternode Operators: a desktop client, a static marketing site, documentation, and an API.
+Masternode Garden is a multi-platform toolkit for Dash Masternode Operators: a desktop client, a static marketing site, documentation, and an API.
 
 **Stack:**
 - **Desktop** (`apps/desktop`) — Tauri v2 + Astro + Tailwind CSS v4. Rust backend, static Astro frontend.
 - **Web** (`packages/web`) — Astro + Tailwind CSS v4, static output.
 - **Docs** (`packages/docs`) — Astro Starlight.
-- **API** — Hono 4 on Cloudflare Workers. **Lives in a separate repository** (`evo-titan-api`, hosted on Gitea), not in this monorepo.
+- **API** — Hono 4 on Cloudflare Workers. **Lives in a separate repository** (`masternode-garden-api`, hosted on Gitea), not in this monorepo.
 - **Mobile** (`apps/mobile`) — bare React Native + NativeWind. No Expo.
 - **Config** (`packages/config`) — shared tsconfig and tooling presets.
 
@@ -53,7 +53,7 @@ This is a documented incident, not a preference. The port was originally 4321. A
 
 **Rules that follow:**
 - Run the app with `pnpm tauri dev`. It starts the frontend, waits for the port, then launches the binary.
-- Never launch `src-tauri/target/debug/evo-titan` directly against an unverified port.
+- Never launch `src-tauri/target/debug/masternode-garden` directly against an unverified port.
 - A debug build shows `devUrl`; only a release build shows the bundled `frontendDist`. When testing the real bundle, build a release binary.
 
 ## Desktop shell: window and menus
@@ -209,7 +209,7 @@ The earnings figures are the reason the visitor is on the page, so the hierarchy
 
 `Settings → Demo Mode` (`apps/desktop/src/components/DemoModeToggle.astro`) toggles the mock data on and off across every screen. It is the **only fully wired control in the build** — every other toggle renders disabled with a "Not wired" tag.
 
-- State lives in `localStorage` under `evotitan.demoMode`, defaulting to **on**. It is applied in an **inline script in `<head>`** (`Layout.astro`) so the document never paints the wrong state.
+- State lives in `localStorage` under `masternodegarden.demoMode`, defaulting to **on**. It is applied in an **inline script in `<head>`** (`Layout.astro`) so the document never paints the wrong state.
 - The banner is hidden **in step with the data**, via `[data-demo-mode='off'] [data-notice='mock-data']` and `[data-demo-mode='off'] [data-demo-content]` in `global.css`. Hiding the warning while leaving fabricated figures on screen recreates the exact failure the banner exists to prevent.
 - The empty state (`[data-when-demo='off']`) is a **sibling of `<main>`**, not inside it, and carries a **re-enable button**. Settings is itself hidden when Demo Mode is off, so without that button the toggle would be a one-way door.
 - `Settings → About → Data source` must read `Mock` when on and `None` when off. Do not leave it saying "Mock" over blank screens.
@@ -273,8 +273,8 @@ The RPC transport cannot be moved back into the webview, and a fake transport mu
 
 The coordination product, desktop-only, no server anywhere in the flow:
 
-- **`src/lib/coordination.ts`** is the pure core (tested, 19 tests): share-table validation mirroring every consensus rejection by name (2–8 shares providertx.h:142-143, ≥100 DASH :58, sum-exactly bad-protx-shares-amount-sum, dup refund/key, payee-reuse, percent-string operatorReward, early-penalty rules), the SESSION ENVELOPE (`evo-titan.shared-registration-session` v1: network + prepare reply verbatim + assembly), the SIGNATURE ARTIFACT (`evo-titan.shared-registration-signature` v1), and collection that REFUSES signatures whose consentHash does not match the session.
-- **`assemble.astro`** — coordinator: share table (2–8 rows, generate-from-wallet addresses), terms (operator cut as percent, early period/penalty with the sourced 150 s → days arithmetic), `shared_register_prepare` with funding inputs built from the connected wallet's UTXOs, envelope copy/download, signature import, live collection state. The in-progress session persists under `evotitan.assemblySession` (envelope + collected artifacts) so navigating away and back does not lose the pool; a corrupt blob is discarded, never rendered.
+- **`src/lib/coordination.ts`** is the pure core (tested, 19 tests): share-table validation mirroring every consensus rejection by name (2–8 shares providertx.h:142-143, ≥100 DASH :58, sum-exactly bad-protx-shares-amount-sum, dup refund/key, payee-reuse, percent-string operatorReward, early-penalty rules), the SESSION ENVELOPE (`masternode-garden.shared-registration-session` v1: network + prepare reply verbatim + assembly), the SIGNATURE ARTIFACT (`masternode-garden.shared-registration-signature` v1), and collection that REFUSES signatures whose consentHash does not match the session.
+- **`assemble.astro`** — coordinator: share table (2–8 rows, generate-from-wallet addresses), terms (operator cut as percent, early period/penalty with the sourced 150 s → days arithmetic), `shared_register_prepare` with funding inputs built from the connected wallet's UTXOs, envelope copy/download, signature import, live collection state. The in-progress session persists under `masternodegarden.assemblySession` (envelope + collected artifacts) so navigating away and back does not lose the pool; a corrupt blob is discarded, never rendered.
 - **`signing.astro` live section** — owner: paste/open the envelope, the NODE's decoded terms render (not the coordinator's claims) with the consentHash as the human-checkable code, `protx shared_sign` against the wallet that holds the owner key(s), signature file copy/download. The mock section below it is unchanged for Demo Mode.
 - **Honesty rules**: the node is the source of truth — every node error renders verbatim; funding inputs come from the connected wallet (documented on the screen — multi-party input collection is a later refinement); combine/broadcast is PHASE 3 and the screen says so; nothing broadcasts anything today.
 - **Verification**: suite is 164/164 with the regtest node up (148 without the integration half); the headless harness grew to 49 checks and walks the whole flow — assemble (500/500 rows, generated voting address + BLS key) → prepare → envelope with the captured consent hash `8cc717d857f3a131…` → signing (3 share rows from the node terms, 10% cut) → `shared_sign` → 3-signature artifact → back to assemble (session restored) → import → collection complete 3/3 — all against the REAL prepare/sign fixtures captured from 24.0.3 that day.
@@ -286,7 +286,7 @@ The desktop now reads LIVE data from an operator-configured dashd. What shipped,
 - **The three-state model.** `html` carries `data-demo-mode` (existing) plus a new `data-node` ('configured' | 'none'), set pre-paint by the inline script in `Layout.astro` — which contains a DELIBERATE INLINE COPY of `node-config.ts`'s `isConfigured` shape because it runs before modules can import. **Keep the two in step.** States: demo on → mock everywhere (unchanged); demo off + no node → empty state (unchanged); demo off + configured → live sections render, emerald `data-notice='live-node'` banner, mock banner and empty state hidden. Selectors live in `global.css` next to the demo rules — note the override wins on specificity (three attribute selectors vs two), not source order.
 - **'configured' is PRESENCE, not a verified connection.** Nothing may say "connected" about an untested endpoint: the status bar says "Node endpoint: host:port", the badge says "Configured — host:port" until a Test succeeds, and every live section renders its own per-fetch status (a down node shows the RpcError message where the numbers would be, never a blank card).
 - **Files.** `src/lib/node-config.ts` (persisted config, session-only password, pure + tested), `src/lib/deployments.ts` (getdeploymentinfo normalisation + `formatCoreVersion`), `src/lib/fleet-live.ts` (protx-list mapping, PoSe health), `src/lib/live-rpc.ts` (client factory over the shipped `tauriTransport`), fixtures in `src/lib/fixtures/` (REAL replies captured from the 24.0.3 regtest node this day), and `scripts/verify-live.mjs` (the headless harness). `rpc-core.ts` and `rpc.rs` are UNTOUCHED — Phase 1 selects them, never reimplements them.
-- **Credential storage decision.** Host/port/user persist in localStorage (`evotitan.nodeConfig`); the password persists ONLY on an explicit "remember" tick (dashd itself stores rpcpassword in cleartext dash.conf on the same machine, so this is not a downgrade), otherwise it is session-only. The OS keyring remains the planned upgrade; `node-config.ts` is the single seam. The password is NEVER echoed back into a field, not even as dots.
+- **Credential storage decision.** Host/port/user persist in localStorage (`masternodegarden.nodeConfig`); the password persists ONLY on an explicit "remember" tick (dashd itself stores rpcpassword in cleartext dash.conf on the same machine, so this is not a downgrade), otherwise it is session-only. The OS keyring remains the planned upgrade; `node-config.ts` is the single seam. The password is NEVER echoed back into a field, not even as dots.
 - **Deployment panel** is `getdeploymentinfo` (the v24 method; `getblockchaininfo` no longer carries deployments). A pre-v24 node answers -32601 and that error is shown verbatim.
 - **Exit-terms arithmetic** — 10,000 blocks × 150 s = 17.36 days (576 blocks/day). Do not re-derive this as 173 days; the mock.ts comment "17,280 blocks is exactly 30 days" is the cross-check. The shared screen renders the on-chain table of REGISTERED nodes only; signature-collection progress is Phase 2 and must not be presented as on-chain.
 - **Verification.** Unit suite is 127 tests across six files (`pnpm test`). The headless harness (`node scripts/verify-live.mjs`, dev server on :4327) runs 33 checks over CDP: it stubs `window.__TAURI_INTERNALS__` with the REAL recorded node replies — proving the whole UI→transport-seam→DOM path — and makes a REAL network call to the public testnet DAPI from inside the browser. It does NOT prove the Tauri IPC hop (unchanged, release-shipped Rust, statically name-checked) — the same honest position the contested-cache screen shipped with; the first run inside the webview is that test. **Keep both green before any desktop release.**
@@ -337,7 +337,7 @@ Shipped in commit `55a0e5d`. The contested screen used to re-read the whole DPNS
 
 ## Deployment
 
-- `packages/web` and `packages/docs` are built and deployed by **Cloudflare Pages** on push to `master` (`evo-titan-web`, `evo-titan-docs`). Domains: `evotitan.app`, `www.evotitan.app`, `docs.evotitan.app`.
+- `packages/web` and `packages/docs` are built and deployed by **Cloudflare Pages** on push to `master` (Cloudflare projects `evo-titan-web`, `evo-titan-docs` — project names NOT yet renamed). LIVE domains TODAY: `evotitan.app`, `www.evotitan.app`, `docs.evotitan.app`; the rebrand target `masternodegarden.com` is NOT deployed yet — repoint only when Cloudflare deploys are possible again.
 - The **API deploys manually** from the VM. It lives on Gitea, so Cloudflare's GitHub integration does not reach it.
 - After pushing web changes, **verify the live HTML matches local `dist/index.html` byte-for-byte** before declaring success. A green build is not proof that the deploy carried the change.
 

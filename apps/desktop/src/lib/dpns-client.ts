@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/dpns-client.ts — Evo Titan
+// apps/desktop/src/lib/dpns-client.ts — Masternode Garden
 //
 // The one place that touches the Dash Platform WASM SDK.
 //

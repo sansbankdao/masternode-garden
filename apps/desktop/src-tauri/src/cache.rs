@@ -1,4 +1,4 @@
-// apps/desktop/src-tauri/src/cache.rs — Evo Titan
+// apps/desktop/src-tauri/src/cache.rs — Masternode Garden
 //
 // Local SQLite cache for contested DPNS names.
 //
@@ -271,7 +271,7 @@ mod tests {
   fn temp_db(tag: &str) -> PathBuf {
     let mut p = std::env::temp_dir();
     p.push(format!(
-      "evotitan-cache-test-{}-{}-{}.sqlite3",
+      "masternodegarden-cache-test-{}-{}-{}.sqlite3",
       tag,
       std::process::id(),
       std::time::SystemTime::now()

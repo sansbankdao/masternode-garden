@@ -8,7 +8,7 @@ importers:
 
   .:
     devDependencies:
-      '@evotitan/config':
+      '@masternodegarden/config':
         specifier: workspace:*
         version: link:packages/config
       '@types/node':
@@ -48,7 +48,7 @@ importers:
       '@astrojs/check':
         specifier: 0.9.10
         version: 0.9.10(@emnapi/runtime@1.11.3)(prettier-plugin-astro@1.0.1(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(prettier@3.9.8))(prettier@3.9.8)(typescript@6.0.3)
-      '@evotitan/config':
+      '@masternodegarden/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@tailwindcss/vite':
@@ -97,7 +97,7 @@ importers:
       '@babel/runtime':
         specifier: 7.29.7
         version: 7.29.7
-      '@evotitan/config':
+      '@masternodegarden/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@react-native-community/cli':
@@ -188,7 +188,7 @@ importers:
       '@astrojs/markdown-remark':
         specifier: 7.3.0
         version: 7.3.0(supports-color@8.1.1)
-      '@evotitan/config':
+      '@masternodegarden/config':
         specifier: workspace:*
         version: link:../config
       '@tailwindcss/vite':
@@ -213,7 +213,7 @@ importers:
       '@astrojs/check':
         specifier: 0.9.10
         version: 0.9.10(@emnapi/runtime@1.11.3)(prettier-plugin-astro@1.0.1(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(prettier@3.9.8))(prettier@3.9.8)(typescript@6.0.3)
-      '@evotitan/config':
+      '@masternodegarden/config':
         specifier: workspace:*
         version: link:../config
       '@tailwindcss/vite':

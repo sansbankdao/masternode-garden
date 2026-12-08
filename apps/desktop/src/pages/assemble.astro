@@ -1,5 +1,5 @@
 ---
-// apps/desktop/src/pages/assemble.astro — Evo Titan
+// apps/desktop/src/pages/assemble.astro — Masternode Garden
 //
 // PHASE 2 — the coordinator's pool assembly. Reached from the live Shared
 // screen ("Create shared node"). Everything runs against the operator's own
@@ -167,7 +167,7 @@ import { MIN_SHARES, MAX_SHARES } from '../lib/coordination.ts';
       <h2 class="text-sm font-semibold text-slate-200">4 · Session envelope & signature collection</h2>
       <p class="mt-1 text-xs leading-relaxed text-slate-500">
         Send the envelope to every share owner (file, clipboard, any channel). Each owner signs
-        it in Evo Titan's Signing screen against their own wallet and returns a signature file.
+        it in Masternode Garden's Signing screen against their own wallet and returns a signature file.
         Import them below; the consent hash must match or the signature is refused.
       </p>
       <p class="mt-2 font-mono text-xs text-emerald-300/90" data-asm-consent></p>
@@ -259,11 +259,11 @@ import { MIN_SHARES, MAX_SHARES } from '../lib/coordination.ts';
   /*
     Session persistence. The in-progress envelope and the collected
     signatures survive navigation (same machine, same window) under
-    evotitan.assemblySession — a coordinator switching to Signing and back
+    masternodegarden.assemblySession — a coordinator switching to Signing and back
     must not lose the pool they just prepared. Restoring is best-effort: a
     corrupt or foreign blob is discarded, never rendered.
   */
-  const SESSION_KEY = 'evotitan.assemblySession';
+  const SESSION_KEY = 'masternodegarden.assemblySession';
 
   function persistSession(): void {
     if (!envelope) return;
@@ -551,7 +551,7 @@ import { MIN_SHARES, MAX_SHARES } from '../lib/coordination.ts';
     const blob = new Blob([encodeEnvelope(envelope)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `evo-titan-session-${envelope.prepare.consentHash.slice(0, 8)}.json`;
+    a.download = `masternode-garden-session-${envelope.prepare.consentHash.slice(0, 8)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   });

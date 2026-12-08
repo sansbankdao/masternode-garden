@@ -1,10 +1,10 @@
-# Evo Titan
+# Masternode Garden
 
-Monorepo for the Evo Titan application: web, docs, desktop and mobile.
+Monorepo for the Masternode Garden application: web, docs, desktop and mobile.
 
-- Homepage: https://evotitan.app
-- App id: `app.evotitan`
-- API: https://evotitan.app/v1 (separate repository: `evo-titan-api`)
+- Homepage: https://evotitan.app (moving to https://masternodegarden.com)
+- App id: `app.masternodegarden`
+- API: https://evotitan.app/v1 (moving to https://masternodegarden.com/v1; separate repository: `masternode-garden-api`)
 
 ## Layout
 
@@ -37,4 +37,4 @@ pnpm format           # prettier --write .
 ## Git
 
 - Default branch: `master`
-- GitHub: https://github.com/sansbankdao/evo-titan
+- GitHub: https://github.com/sansbankdao/masternode-garden

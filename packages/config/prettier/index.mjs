@@ -1,4 +1,4 @@
-// packages/config/prettier/index.mjs — Evo Titan
+// packages/config/prettier/index.mjs — Masternode Garden
 /** @type {import('prettier').Config} */
 export default {
   plugins: ['prettier-plugin-astro', 'prettier-plugin-tailwindcss'],

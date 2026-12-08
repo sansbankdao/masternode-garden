@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/dapi-sansbank.ts — Evo Titan
+// apps/desktop/src/lib/dapi-sansbank.ts — Masternode Garden
 //
 // The adapter for Sansbank's own DAPI proxy, https://dapi.sansbank.dev/v1/dapi
 // ("Sansbank DAPI Proxy", openapi v26.1.8, JS-SDK Worker Pool). Measured live

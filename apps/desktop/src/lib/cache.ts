@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/cache.ts — Evo Titan
+// apps/desktop/src/lib/cache.ts — Masternode Garden
 //
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  THE PURE HALF OF THE CONTEST CACHE.                                     ║

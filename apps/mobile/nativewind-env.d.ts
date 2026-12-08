@@ -1,2 +1,2 @@
-// apps/mobile/nativewind-env.d.ts — Evo Titan
+// apps/mobile/nativewind-env.d.ts — Masternode Garden
 /// <reference types="nativewind/types" />

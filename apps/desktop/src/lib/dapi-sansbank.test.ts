@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/dapi-sansbank.test.ts — Evo Titan
+// apps/desktop/src/lib/dapi-sansbank.test.ts — Masternode Garden
 //
 // Unit tests for the Sansbank DAPI proxy adapter, run against the REAL
 // envelopes captured live on 2026-11-23 (fixtures/dapi_sansbank_status_*.json).

@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/fleet-live.test.ts — Evo Titan
+// apps/desktop/src/lib/fleet-live.test.ts — Masternode Garden
 //
 // Unit tests for the live protx-list mapping, run against the REAL reply
 // captured from dashpay/dashd:24.0.3 (fixtures/protx_list_wallet.json,

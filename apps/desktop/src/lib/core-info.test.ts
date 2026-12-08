@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/core-info.test.ts — Evo Titan
+// apps/desktop/src/lib/core-info.test.ts — Masternode Garden
 //
 // Unit tests for the core.sansbank.dev/core-info adapter, run against the REAL
 // bodies captured live on 2026-11-23 (fixtures/core_info_*.json) — the day the

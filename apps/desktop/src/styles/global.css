@@ -1,4 +1,4 @@
-/* apps/desktop/src/styles/global.css — Evo Titan */
+/* apps/desktop/src/styles/global.css — Masternode Garden */
 @import 'tailwindcss';
 
 /*
@@ -136,7 +136,7 @@ body {
  *
  * `html[data-node]` is set before first paint by the same inline script in
  * Layout.astro that sets `data-demo-mode`, from the presence of a persisted
- * node config (evotitan.nodeConfig). It carries 'configured' or 'none' — never
+ * node config (masternodegarden.nodeConfig). It carries 'configured' or 'none' — never
  * 'connected', because presence of a config is not a verified connection and
  * the UI must not claim one.
  *

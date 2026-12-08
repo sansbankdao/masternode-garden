@@ -1,2 +1,2 @@
-// packages/web/eslint.config.mjs — Evo Titan
-export { default } from '@evotitan/config/eslint/astro';
+// packages/web/eslint.config.mjs — Masternode Garden
+export { default } from '@masternodegarden/config/eslint/astro';

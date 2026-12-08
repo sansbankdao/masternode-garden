@@ -1,6 +1,6 @@
-// apps/mobile/src/api/client.ts — Evo Titan
+// apps/mobile/src/api/client.ts — Masternode Garden
 // Every request goes through our own API; the app never talks to third parties directly.
-export const API_BASE_URL = 'https://evotitan.app/v1';
+export const API_BASE_URL = 'https://masternodegarden.com/v1';
 
 export interface HealthResponse {
   status: string;

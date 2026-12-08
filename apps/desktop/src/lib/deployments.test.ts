@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/deployments.test.ts — Evo Titan
+// apps/desktop/src/lib/deployments.test.ts — Masternode Garden
 //
 // Unit tests for the getdeploymentinfo normalisation, run against a REAL reply
 // captured from dashpay/dashd:24.0.3 on regtest (fixtures/deploymentinfo.json,

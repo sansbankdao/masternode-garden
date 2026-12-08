@@ -1,4 +1,4 @@
-# pnpm-workspace.yaml — Evo Titan
+# pnpm-workspace.yaml — Masternode Garden
 packages:
   - "packages/*"
   - "apps/*"

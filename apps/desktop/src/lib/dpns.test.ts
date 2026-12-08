@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/dpns.test.ts — Evo Titan
+// apps/desktop/src/lib/dpns.test.ts — Masternode Garden
 //
 // Tests for the PURE contested-name logic in dpns.ts.
 //

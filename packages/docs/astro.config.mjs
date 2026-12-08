@@ -1,4 +1,4 @@
-// packages/docs/astro.config.mjs — Evo Titan
+// packages/docs/astro.config.mjs — Masternode Garden
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
@@ -6,18 +6,18 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://evotitan.app',
+  site: 'https://masternodegarden.com',
   output: 'static',
   integrations: [
     starlight({
-      title: 'Evo Titan',
-      description: 'Documentation for Evo Titan.',
+      title: 'Masternode Garden',
+      description: 'Documentation for Masternode Garden.',
       customCss: ['./src/styles/tailwind.css'],
       social: [
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/sansbankdao/evo-titan',
+          href: 'https://github.com/sansbankdao/masternode-garden',
         },
       ],
       sidebar: [

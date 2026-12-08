@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/fleet-live.ts — Evo Titan
+// apps/desktop/src/lib/fleet-live.ts — Masternode Garden
 //
 // Mapping from live `protx list <filter> true` entries to the rows the fleet
 // and shared screens render. Pure: the shapes come from a real reply captured

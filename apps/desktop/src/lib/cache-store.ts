@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/cache-store.ts — Evo Titan
+// apps/desktop/src/lib/cache-store.ts — Masternode Garden
 //
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  THE TAURI-BOUND HALF OF THE CONTEST CACHE.                              ║

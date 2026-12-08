@@ -1,5 +1,5 @@
 ---
-// apps/desktop/src/pages/index.astro — Evo Titan
+// apps/desktop/src/pages/index.astro — Masternode Garden
 //
 // The fleet dashboard. ALL DATA IS MOCK — see src/lib/mock.ts. No RPC call is
 // made; the RPC seam in src/lib/rpc.ts throws by design.
@@ -514,7 +514,7 @@ const sorted = [...fleet].sort((a, b) => healthOrder[a.health] - healthOrder[b.h
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ method, id: 'evo-titan', jsonrpc: '2.0', params: {} }),
+        body: JSON.stringify({ method, id: 'masternode-garden', jsonrpc: '2.0', params: {} }),
       });
       const json = (await res.json()) as { result?: unknown; error?: { message: string } };
       if (json.error) throw new Error(json.error.message);

@@ -1,4 +1,4 @@
-// apps/desktop/scripts/verify-live.mjs — Evo Titan
+// apps/desktop/scripts/verify-live.mjs — Masternode Garden
 //
 // Headless verification of the Phase 1 live wiring, driven over the Chrome
 // DevTools Protocol with Node's built-in WebSocket — the same pattern the
@@ -80,9 +80,9 @@ const INIT = `
     },
   };
   try {
-    localStorage.setItem('evotitan.demoMode', 'off');
+    localStorage.setItem('masternodegarden.demoMode', 'off');
     localStorage.setItem(
-      'evotitan.nodeConfig',
+      'masternodegarden.nodeConfig',
       JSON.stringify({ host: '127.0.0.1', port: 19998, user: 'titan', password: 'titanlocaldev' }),
     );
   } catch {}
@@ -368,7 +368,7 @@ try {
   const envelopeText = await pollEval(cdp, `document.querySelector('[data-asm-envelope]')?.textContent || ''`);
   check(
     'assemble: prepare -> envelope with the captured consent hash 8cc717d8…',
-    envelopeText.includes('8cc717d857f3a131') && envelopeText.includes('evo-titan.shared-registration-session'),
+    envelopeText.includes('8cc717d857f3a131') && envelopeText.includes('masternode-garden.shared-registration-session'),
     envelopeText.slice(0, 120),
   );
   check(
@@ -394,7 +394,7 @@ try {
   const artifactText = await pollEval(cdp, `document.querySelector('[data-sign-artifact]')?.textContent || ''`);
   check(
     'signing: shared_sign -> signature file with all three captured signatures',
-    artifactText.includes('evo-titan.shared-registration-signature') &&
+    artifactText.includes('masternode-garden.shared-registration-signature') &&
       artifactText.includes('8cc717d857f3a131') &&
       (artifactText.match(/"shareIndex"/g) ?? []).length === 3,
     artifactText.slice(0, 120),
@@ -420,7 +420,7 @@ try {
   // removed before this phase — otherwise the "no node" state can never be
   // reached. localStorage is then cleared in the live page's own origin.
   await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: initScript.identifier });
-  await evalIn(cdp, `localStorage.removeItem('evotitan.nodeConfig'); localStorage.setItem('evotitan.demoMode','on')`);
+  await evalIn(cdp, `localStorage.removeItem('masternodegarden.nodeConfig'); localStorage.setItem('masternodegarden.demoMode','on')`);
   await navigate(cdp, `${BASE}/`);
   const demo = await pollEval(cdp, `(async () => ({
     node: document.documentElement.dataset.node,

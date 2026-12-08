@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/node-config.test.ts — Evo Titan
+// apps/desktop/src/lib/node-config.test.ts — Masternode Garden
 //
 // Unit tests for the persisted connection settings. Pure: the storage is an
 // in-memory fake, so this runs under `node --test` with no DOM, matching the

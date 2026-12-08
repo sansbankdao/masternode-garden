@@ -1,9 +1,9 @@
 ---
 title: Getting started
-description: Install and run the Evo Titan monorepo.
+description: Install and run the Masternode Garden monorepo.
 ---
 
-Evo Titan is a pnpm monorepo containing the web app, the documentation site, the
+Masternode Garden is a pnpm monorepo containing the web app, the documentation site, the
 desktop app and the mobile app.
 
 ## Requirements
@@ -26,5 +26,5 @@ pnpm dev
 Turborepo runs each workspace's `dev` task. Run a single workspace with a filter:
 
 ```sh
-pnpm --filter @evotitan/web dev
+pnpm --filter @masternodegarden/web dev
 ```

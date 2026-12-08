@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/coordination.test.ts — Evo Titan
+// apps/desktop/src/lib/coordination.test.ts — Masternode Garden
 //
 // Unit tests for the Phase 2 core, pinned to the REAL node replies captured
 // from dashpay/dashd:24.0.3 on 2026-11-23 (fixtures/shared_register_prepare.json,
@@ -220,7 +220,7 @@ test('signature artifacts build from the captured sign reply and round-trip', ()
 test('a signature artifact refuses garbage and out-of-range indices', () => {
   assert.throws(() => decodeSignatureArtifact('nope'), /not valid JSON/);
   assert.throws(() => decodeSignatureArtifact(JSON.stringify({ kind: 'x' })), /not a shared-registration signature/);
-  const bad = { kind: 'evo-titan.shared-registration-signature', version: 1, consentHash: 'a'.repeat(64), signatures: [{ shareIndex: 9, signature: 's' }] };
+  const bad = { kind: 'masternode-garden.shared-registration-signature', version: 1, consentHash: 'a'.repeat(64), signatures: [{ shareIndex: 9, signature: 's' }] };
   assert.throws(() => decodeSignatureArtifact(JSON.stringify(bad)), /bad shareIndex/);
 });
 

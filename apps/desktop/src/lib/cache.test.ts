@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/cache.test.ts — Evo Titan
+// apps/desktop/src/lib/cache.test.ts — Masternode Garden
 //
 // Tests for the pure contest-cache layer. No Tauri, no database, no network:
 // every function under test is a plain transformation, so these run under

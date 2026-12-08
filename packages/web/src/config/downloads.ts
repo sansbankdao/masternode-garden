@@ -1,4 +1,4 @@
-// packages/web/src/config/downloads.ts — Evo Titan
+// packages/web/src/config/downloads.ts — Masternode Garden
 //
 // Single source of truth for the "Download" section.
 //
@@ -6,12 +6,12 @@
 // yet. The binaries are not built and no release artifacts are published, so
 // each entry is marked `available: false`:
 //
-//   * No GitHub release exists on sansbankdao/evo-titan (0 releases), and the
+//   * No GitHub release exists on sansbankdao/masternode-garden (0 releases), and the
 //     repo reports `has_downloads: false`.
-//   * `apk.evotitan.app`, `dl.evotitan.app` and `downloads.evotitan.app` do not
+//   * `apk.masternodegarden.com`, `dl.masternodegarden.com` and `downloads.masternodegarden.com` do not
 //     resolve (DNS NXDOMAIN).
 //   * The sibling project serves APKs from R2 bucket `releases` behind
-//     `apk.evonext.app`; that Worker/bucket layout is not wired up for Evo Titan.
+//     `apk.evonext.app`; that Worker/bucket layout is not wired up for Masternode Garden.
 //
 // While `available` is false the UI renders the button in a disabled state with
 // a "coming soon" label and `aria-disabled`, so the page never ships a link that
@@ -41,7 +41,7 @@ export const platforms: Platform[] = [
     description: 'Native desktop application for Windows, macOS and Linux.',
     meta: 'Windows · macOS · Linux',
     action: 'Download for desktop',
-    href: 'https://github.com/sansbankdao/evo-titan/releases/latest',
+    href: 'https://github.com/sansbankdao/masternode-garden/releases/latest',
     available: false,
   },
   {
@@ -50,7 +50,7 @@ export const platforms: Platform[] = [
     description: 'Install the APK directly — no Play Store account required.',
     meta: 'Android 8.0 or later',
     action: 'Download APK',
-    href: 'https://apk.evotitan.app/evotitan.apk',
+    href: 'https://apk.masternodegarden.com/masternodegarden.apk',
     available: false,
   },
   {
@@ -59,7 +59,7 @@ export const platforms: Platform[] = [
     description: 'iPhone and iPad build distributed through TestFlight.',
     meta: 'iOS 16 or later',
     action: 'Join TestFlight',
-    href: 'https://testflight.apple.com/join/evotitan',
+    href: 'https://testflight.apple.com/join/masternodegarden',
     available: false,
   },
 ];
@@ -73,7 +73,7 @@ export const webApp = {
   name: 'Web app',
   description: 'Run the full application in your browser — no installation.',
   action: 'Connect',
-  href: 'https://app.evotitan.app/',
+  href: 'https://app.masternodegarden.com/',
   available: false,
 };
 

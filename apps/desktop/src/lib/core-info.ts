@@ -1,8 +1,8 @@
-// apps/desktop/src/lib/core-info.ts — Evo Titan
+// apps/desktop/src/lib/core-info.ts — Masternode Garden
 //
 // The adapter for core.sansbank.dev/core-info — the public read-only Core-RPC
 // surface the Sansbank address service shipped on 2026-11-23 (their
-// docs/REPLY-evo-titan-core-info-20261123.md, our Ask 1). GET, no auth, no
+// docs/CORE-INFO-ACK-20261123.md, our Ask 1). GET, no auth, no
 // JSON-RPC envelope, `access-control-allow-origin: *` (measured), 300 requests
 // per client IP per 15 min, 30 s per-network cache.
 //

@@ -1,4 +1,4 @@
-// apps/desktop/src-tauri/src/rpc.rs — Evo Titan
+// apps/desktop/src-tauri/src/rpc.rs — Masternode Garden
 //
 // The JSON-RPC transport for Dash Core.
 //

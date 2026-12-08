@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-  evo_titan_lib::run();
+  masternode_garden_lib::run();
 }

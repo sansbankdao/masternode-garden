@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/live-rpc.ts — Evo Titan
+// apps/desktop/src/lib/live-rpc.ts — Masternode Garden
 //
 // The live client: one DashRpc built from the persisted node config and the
 // shipped Tauri transport. This is the seam Phase 1 wires into the screens —

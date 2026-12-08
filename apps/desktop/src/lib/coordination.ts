@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/coordination.ts — Evo Titan
+// apps/desktop/src/lib/coordination.ts — Masternode Garden
 //
 // THE PHASE 2 CORE: pool assembly, the consent envelope, owner signatures and
 // collection — all pure, all tested. Desktop-only by design: nothing here
@@ -198,7 +198,7 @@ export interface SignReply {
 // The session envelope (coordinator -> owners)
 // ---------------------------------------------------------------------------
 
-export const ENVELOPE_KIND = 'evo-titan.shared-registration-session';
+export const ENVELOPE_KIND = 'masternode-garden.shared-registration-session';
 export const ENVELOPE_VERSION = 1;
 
 /** The document the coordinator exports and every owner imports. */
@@ -283,7 +283,7 @@ export function decodeEnvelope(raw: string): SessionEnvelope {
 // The signature artifact (owner -> coordinator)
 // ---------------------------------------------------------------------------
 
-export const SIGNATURE_KIND = 'evo-titan.shared-registration-signature';
+export const SIGNATURE_KIND = 'masternode-garden.shared-registration-signature';
 export const SIGNATURE_VERSION = 1;
 
 /**

@@ -1,7 +1,7 @@
-// apps/desktop/src/lib/node-config.ts — Evo Titan
+// apps/desktop/src/lib/node-config.ts — Masternode Garden
 //
 // The connection settings for one real dashd RPC endpoint, persisted in
-// localStorage next to Demo Mode (`evotitan.demoMode`) so the same store is
+// localStorage next to Demo Mode (`masternodegarden.demoMode`) so the same store is
 // readable by the app, by `node --test` and by the headless verification
 // harness. All of it is pure: storage is injected, which is what lets the
 // suite run with an in-memory fake and no DOM.
@@ -31,8 +31,8 @@ export interface NodeConfig {
   password: string;
 }
 
-/** localStorage key, sibling of `evotitan.demoMode`. */
-export const NODE_CONFIG_KEY = 'evotitan.nodeConfig';
+/** localStorage key, sibling of `masternodegarden.demoMode`. */
+export const NODE_CONFIG_KEY = 'masternodegarden.nodeConfig';
 
 /** The minimal storage surface this module needs, so tests need no DOM. */
 export interface ConfigStorage {

@@ -1,4 +1,4 @@
-/* packages/docs/src/styles/tailwind.css — Evo Titan */
+/* packages/docs/src/styles/tailwind.css — Masternode Garden */
 /* Starlight ships its own base styles, so theme + utilities are imported without
    Tailwind's preflight to avoid resetting Starlight's component styling. */
 @import 'tailwindcss/theme.css';

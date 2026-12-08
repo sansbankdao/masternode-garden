@@ -1,9 +1,9 @@
 ---
-// apps/desktop/src/pages/settings.astro — Evo Titan
+// apps/desktop/src/pages/settings.astro — Masternode Garden
 //
 // Preferences and connection settings. Everything EXCEPT the Connection and
 // Demo Mode sections is mock, and those two are marked below: the connection
-// form is the real Phase 1 control (persists evotitan.nodeConfig and dials the
+// form is the real Phase 1 control (persists masternodegarden.nodeConfig and dials the
 // node through the Rust proxy), while notifications and application remain
 // layout-only and keep their mock marking.
 import Layout from '../layouts/Layout.astro';
@@ -49,7 +49,7 @@ import { notificationPrefs, appPrefs } from '../lib/mock';
     <!--
       Connection (Phase 1 — REAL).
 
-      The fields persist to localStorage (evotitan.nodeConfig) and "Test
+      The fields persist to localStorage (masternodegarden.nodeConfig) and "Test
       connection" dials the node through the shipped Rust proxy
       (src-tauri/src/rpc.rs) using the verified pure client (rpc-core.ts).
       The endpoint is the operator's own dashd. The RPC password never leaves
@@ -73,7 +73,7 @@ import { notificationPrefs, appPrefs } from '../lib/mock';
         </span>
       </div>
       <p class="mt-1 text-xs leading-relaxed text-slate-500">
-        Point Evo Titan at your own dashd. Defaults to the testnet RPC port
+        Point Masternode Garden at your own dashd. Defaults to the testnet RPC port
         (19998; mainnet is 9998 — sourced from chainparamsbase.cpp:42-45 at v24.0.3).
         Live screens read this endpoint; every other screen stays mock.
       </p>

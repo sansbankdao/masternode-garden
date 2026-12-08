@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Evo Titan React Native",
+  "display": "Masternode Garden React Native",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "nativewind",

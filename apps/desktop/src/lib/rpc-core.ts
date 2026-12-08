@@ -1,4 +1,4 @@
-// apps/desktop/src/lib/rpc-core.ts — Evo Titan
+// apps/desktop/src/lib/rpc-core.ts — Masternode Garden
 //
 // The pure core of the Dash Core RPC client: envelope, reply parsing and error
 // interpretation. NOTHING here imports Tauri, the DOM or any runtime, which is
@@ -107,7 +107,7 @@ export interface RpcEnvelope {
  * particular must NOT be coerced: the node parses it as a fixed-point percent,
  * and sending 1500 instead of "15.00" would set a 1500% operator cut.
  */
-export function buildEnvelope(method: string, params: unknown[], id = 'evo-titan'): string {
+export function buildEnvelope(method: string, params: unknown[], id = 'masternode-garden'): string {
   const envelope: RpcEnvelope = { jsonrpc: '1.0', id, method, params };
   return JSON.stringify(envelope);
 }
