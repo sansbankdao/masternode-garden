@@ -337,9 +337,11 @@ Shipped in commit `55a0e5d`. The contested screen used to re-read the whole DPNS
 
 ## Deployment
 
-- `packages/web` and `packages/docs` are built and deployed by **Cloudflare Pages** on push to `master` (Cloudflare projects `evo-titan-web`, `evo-titan-docs` — project names NOT yet renamed). LIVE domains TODAY: `evotitan.app`, `www.evotitan.app`, `docs.evotitan.app`; the rebrand target `masternodegarden.com` is NOT deployed yet — repoint only when Cloudflare deploys are possible again.
+- **The web deploy path is TEMPORARILY Netlify** (owner statement 2026-12-09; wired in the Netlify dashboard — there is NO `netlify.toml` in this repo), because Cloudflare deploys are unavailable right now. Push to `master` builds it there.
+- At last measurement (2026-12-09, pre-rebrand-push) `evotitan.app`/`www.evotitan.app` still answered via **Cloudflare fronting the OLD Pages deploy** (`server: cloudflare`, no Netlify `x-nf-request-id`) with pre-rebrand branding live — so the Netlify site serves from its own URL until DNS is repointed.
+- The permanent setup remains **Cloudflare Pages** on push to `master` (projects `evo-titan-web`, `evo-titan-docs` — NOT yet renamed) with domains `evotitan.app`, `www.evotitan.app`, `docs.evotitan.app`, moving to `masternodegarden.com`; repoint only when Cloudflare deploys are possible again.
 - The **API deploys manually** from the VM. It lives on Gitea, so Cloudflare's GitHub integration does not reach it.
-- After pushing web changes, **verify the live HTML matches local `dist/index.html` byte-for-byte** before declaring success. A green build is not proof that the deploy carried the change.
+- After a web deploy, **verify the live HTML carries the change** (fetch the deployed URL and check the served brand/content directly). A green build is not proof that the deploy carried the change — and never "verify" with a local `pnpm build` (host-overheat rule).
 
 ## Git identity
 
