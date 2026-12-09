@@ -337,9 +337,9 @@ Shipped in commit `55a0e5d`. The contested screen used to re-read the whole DPNS
 
 ## Deployment
 
-- **The web deploy path is TEMPORARILY Netlify** (owner statement 2026-12-09; wired in the Netlify dashboard — there is NO `netlify.toml` in this repo), because Cloudflare deploys are unavailable right now. Push to `master` builds it there.
-- At last measurement (2026-12-09, pre-rebrand-push) `evotitan.app`/`www.evotitan.app` still answered via **Cloudflare fronting the OLD Pages deploy** (`server: cloudflare`, no Netlify `x-nf-request-id`) with pre-rebrand branding live — so the Netlify site serves from its own URL until DNS is repointed.
-- The permanent setup remains **Cloudflare Pages** on push to `master` (projects `evo-titan-web`, `evo-titan-docs` — NOT yet renamed) with domains `evotitan.app`, `www.evotitan.app`, `docs.evotitan.app`, moving to `masternodegarden.com`; repoint only when Cloudflare deploys are possible again.
+- **The rebrand went live 2026-12-09 via the pre-existing Cloudflare Pages integrations** — pushing `16a1d40`/`18ce997` auto-deployed, and `evotitan.app`, `www.evotitan.app` and `docs.evotitan.app` all serve the rebranded build (verified by fetch: `server: cloudflare`, zero old-brand strings, `<title>Masternode Garden …`). **Cloudflare deploys from push DO work**; the projects `evo-titan-web`/`evo-titan-docs` are NOT yet renamed.
+- **Netlify is wired but NOT deploying from this repo** (owner stated the site is "temporarily wired to Netlify"; there is NO `netlify.toml` in this repo): `masternode-garden.netlify.app` answers `server: Netlify` with a STALE PRE-REBRAND publish — `age: 0; fwd=miss` proves it is the origin's current deploy, not cache (`<title>Evo Titan …`). The push produced no Netlify deploy, and the same commit builds green on Cloudflare, so any Netlify failure is dashboard-config-side. Reconcile in the Netlify dashboard or drop the site: it currently publishes OLD branding under the NEW name.
+- Domains: `evotitan.app`, `www.evotitan.app`, `docs.evotitan.app` (live today), moving to `masternodegarden.com` when DNS is repointed.
 - The **API deploys manually** from the VM. It lives on Gitea, so Cloudflare's GitHub integration does not reach it.
 - After a web deploy, **verify the live HTML carries the change** (fetch the deployed URL and check the served brand/content directly). A green build is not proof that the deploy carried the change — and never "verify" with a local `pnpm build` (host-overheat rule).
 
