@@ -1,0 +1,11 @@
+# netlify.toml — Masternode Garden monorepo (repo root)
+#
+# Repo-owned build config for the Netlify project `masternode-garden`
+# (domain masternodegarden.com). A netlify.toml takes precedence over the
+# dashboard's build settings, which still reference the pre-rebrand package
+# name `@evotitan/web` — the 2026-12-09 deploys of 18ce997/c8090aa failed
+# with `No package found with name '@evotitan/web' in workspace`.
+
+[build]
+  command = "turbo run build --filter @masternodegarden/web"
+  publish = "packages/web/dist"

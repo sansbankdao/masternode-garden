@@ -2,7 +2,7 @@
 
 Monorepo for the Masternode Garden application: web, docs, desktop and mobile.
 
-- Homepage: https://evotitan.app (moving to https://masternodegarden.com)
+- Homepage: https://masternodegarden.com (https://evotitan.app also live during the transition)
 - App id: `app.masternodegarden`
 - API: https://evotitan.app/v1 (moving to https://masternodegarden.com/v1; separate repository: `masternode-garden-api`)
 
